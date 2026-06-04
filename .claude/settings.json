@@ -6,6 +6,10 @@
         "hooks": [
           {
             "type": "command",
+            "command": "node scripts/save-log.js"
+          },
+          {
+            "type": "command",
             "command": "node scripts/remind.js"
           }
         ]

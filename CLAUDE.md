@@ -54,24 +54,9 @@ Examples of what to capture:
 
 ## Session Logging
 
-At the end of every meaningful session, write a log entry to `memory/logs/YYYY-MM-DD.md` (append if the file already exists for today). Format:
+Conversation transcripts are saved automatically to `memory/logs/YYYY-MM-DD.md` by a Stop hook at the end of every session. You do not need to write logs manually.
 
-```markdown
-## HH:MM — [brief title of what was discussed]
-
-**Summary**: 2–3 sentences on what was covered.
-
-**Captured**:
-- [list of things added or updated in memory files]
-
-**Key facts noted**:
-- [any facts added to key_facts.md]
-
-**Open items**:
-- [anything mentioned but not yet resolved]
-```
-
-Log every session — even short ones. These logs are the raw material for `/rescan`.
+The logs are the raw material for `/rescan` — re-reading them extracts any context that wasn't captured in memory files at the time.
 
 ---
 
