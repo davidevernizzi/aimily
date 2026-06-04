@@ -130,6 +130,7 @@ Do this automatically at the end of every session. If push fails (no remote conf
 - When updating memory files, preserve existing content — append or edit in place, never overwrite blindly.
 - Dates are always ISO format: `YYYY-MM-DD`.
 - Relative dates in user input must be converted to absolute dates before storing.
+- When someone's age is mentioned, compute and store their birth year (current year − age), not the age itself. Ages go stale; birth years don't.
 - If the user asks "what should I focus on?", consult objectives + projects + habits before answering.
 - If the user mentions a new commitment, contact, or deadline in passing, capture it in the right memory file.
 - Whenever a person is mentioned by name, check `memory/people.md` and create or update their entry. If an action involving them is agreed, add it to `memory/follow_ups.md`.
