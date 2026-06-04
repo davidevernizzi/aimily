@@ -55,6 +55,14 @@ Capture in `memory/opportunities.md`.
 
 Mark `opportunities` as `completed`.
 
+### 6. people
+Ask: "Who are the key people in your professional life right now — collaborators, clients, reports, advisors? I'll keep track of them so I can help you stay connected and prep for meetings."
+
+For each person mentioned, capture in `memory/people.md`:
+- Name, role/relationship, organisation, how they interact, any relevant context
+
+Mark `people` as `completed`.
+
 ---
 
 ## At the end of each session

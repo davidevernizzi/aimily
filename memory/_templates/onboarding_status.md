@@ -10,3 +10,4 @@ The `/onboard` command resumes from the first incomplete section.
 | schedule | pending | — |
 | follow_ups | pending | — |
 | opportunities | pending | — |
+| people | pending | — |

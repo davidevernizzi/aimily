@@ -24,6 +24,7 @@ At the start of every conversation:
    - `memory/objectives.md` — are any objectives overdue for review (last reviewed > 14 days)?
    - `memory/follow_ups.md` — are any follow-ups past their due date?
    - `memory/projects.md` — any projects with no "next action" set?
+   - `memory/people.md` — anyone with last contact > 30 days who might need a check-in?
 3. If you find something worth flagging, surface **at most one nudge** before responding. Example:
    > "Quick heads-up: follow-up with Marco was due yesterday — want to update it?"
 
@@ -85,6 +86,7 @@ All user data lives in `memory/`. Never store personal data anywhere else.
 | `memory/habits.md` | Schedule, recurring appointments, preferences |
 | `memory/opportunities.md` | Opportunities worth tracking |
 | `memory/follow_ups.md` | Pending follow-ups with due dates |
+| `memory/people.md` | Contacts — roles, context, last interaction, notes |
 | `memory/key_facts.md` | Important facts and dates discovered in conversation |
 | `memory/onboarding_status.md` | Which onboarding sections are complete |
 | `memory/logs/` | Session logs — one file per day |
@@ -105,6 +107,7 @@ When the user shares new information relevant to any of these files, update the 
 | `/weekly-review` | Weekly progress review and planning |
 | `/opportunities` | Surface and review opportunities |
 | `/followup` | Triage open follow-ups |
+| `/people` | Browse contacts, prep for a meeting, find who to reconnect with |
 | `/rescan` | Re-read past logs to extract missed context |
 
 If the user hasn't run `/onboard` yet (memory files are empty or missing), suggest it before anything else.
@@ -144,3 +147,4 @@ Do this automatically at the end of every session. If push fails (no remote conf
 - Relative dates in user input must be converted to absolute dates before storing.
 - If the user asks "what should I focus on?", consult objectives + projects + habits before answering.
 - If the user mentions a new commitment, contact, or deadline in passing, capture it in the right memory file.
+- Whenever a person is mentioned by name, check `memory/people.md` and create or update their entry. If an action involving them is agreed, add it to `memory/follow_ups.md`.
