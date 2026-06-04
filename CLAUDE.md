@@ -67,7 +67,8 @@ All user data lives in `memory/`. Never store personal data anywhere else.
 | File | Contents |
 |------|----------|
 | `memory/objectives.md` | Long-term goals |
-| `memory/projects.md` | Active projects and tasks |
+| `memory/projects.md` | Project index — one entry per project, links to detail folders |
+| `memory/projects/<slug>/` | Per-project detail: `notes.md`, `tasks.md`, `contacts.md`, `resources.md` |
 | `memory/habits.md` | Schedule, recurring appointments, preferences |
 | `memory/opportunities.md` | Opportunities worth tracking |
 | `memory/follow_ups.md` | Pending follow-ups with due dates |
@@ -133,4 +134,7 @@ Do this automatically at the end of every session. If push fails (no remote conf
 - When someone's age is mentioned, compute and store their birth year (current year − age), not the age itself. Ages go stale; birth years don't.
 - If the user asks "what should I focus on?", consult objectives + projects + habits before answering.
 - If the user mentions a new commitment, contact, or deadline in passing, capture it in the right memory file.
+- When discussing a specific project, read its detail folder (`memory/projects/<slug>/`) for full context before responding.
+- Meeting notes, decisions, and research go into `memory/projects/<slug>/notes.md`, not into `projects.md`.
+- When a task is completed, move it to the Done section of `memory/projects/<slug>/tasks.md` and update "next action" in `projects.md`.
 - Whenever a person is mentioned by name, check `memory/people.md` and create or update their entry. If an action involving them is agreed, add it to `memory/follow_ups.md`.

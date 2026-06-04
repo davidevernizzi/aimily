@@ -1,6 +1,7 @@
 # Projects
 
-Active projects you are working on.
+Index of all active projects. One entry per project — keep it short.
+Full detail (tasks, notes, contacts, resources) lives in `memory/projects/<project-slug>/`.
 
 ---
 
@@ -11,10 +12,7 @@ Active projects you are working on.
 - **Goal**: one-sentence description of what success looks like
 - **Status**: active | on hold | done
 - **Next action**: the very next concrete step
-- **Open tasks**:
-  - [ ] task 1
-  - [ ] task 2
-- **Key contacts**: name / role / how to reach
+- **Key contacts**: name / role
 - **Last updated**: YYYY-MM-DD
-- **Notes**:
+- **Detail**: [memory/projects/project-slug/](memory/projects/project-slug/)
 -->
