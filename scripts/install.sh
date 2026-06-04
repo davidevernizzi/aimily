@@ -53,6 +53,8 @@ for template in "$TEMPLATES"/*.md; do
   fi
 done
 echo "  created  memory/logs/"
+mkdir -p "$MEMORY/projects"
+echo "  created  memory/projects/"
 
 # Stage the new files in the data repo
 git -C "$MEMORY" add -A

@@ -73,6 +73,8 @@ All user data lives in `memory/`. Never store personal data anywhere else.
 | `memory/opportunities.md` | Opportunities worth tracking |
 | `memory/follow_ups.md` | Pending follow-ups with due dates |
 | `memory/people.md` | Contacts — roles, context, last interaction, notes |
+| `memory/journal.md` | Freeform moments, reflections, and observations |
+| `memory/index.md` | Global timeline — one line per significant event, across everything |
 | `memory/key_facts.md` | Important facts and dates discovered in conversation |
 | `memory/onboarding_status.md` | Which onboarding sections are complete |
 | `memory/logs/` | Session logs — one file per day |
@@ -93,6 +95,7 @@ When the user shares new information relevant to any of these files, update the 
 | `/weekly-review` | Weekly progress review and planning |
 | `/opportunities` | Surface and review opportunities |
 | `/followup` | Triage open follow-ups |
+| `/journal` | Capture a moment, reflection, or observation |
 | `/people` | Browse contacts, prep for a meeting, find who to reconnect with |
 | `/rescan` | Re-read past logs to extract missed context |
 
@@ -137,4 +140,6 @@ Do this automatically at the end of every session. If push fails (no remote conf
 - When discussing a specific project, read its detail folder (`memory/projects/<slug>/`) for full context before responding.
 - Meeting notes, decisions, and research go into `memory/projects/<slug>/notes.md`, not into `projects.md`.
 - When a task is completed, move it to the Done section of `memory/projects/<slug>/tasks.md` and update "next action" in `projects.md`.
+- Add a one-line entry to `memory/index.md` whenever something significant happens: a project starts or ends, a goal is achieved, an important decision is made, a milestone is reached, or a notable person is met. Format: `YYYY-MM-DD | category | description`. Categories: `project · goal · person · opportunity · decision · milestone · note`.
+- For freeform moments not tied to anything specific, use `memory/journal.md`. The user can also trigger `/journal` directly.
 - Whenever a person is mentioned by name, check `memory/people.md` and create or update their entry. If an action involving them is agreed, add it to `memory/follow_ups.md`.
