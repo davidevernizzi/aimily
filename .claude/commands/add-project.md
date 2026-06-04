@@ -17,11 +17,11 @@ Ask in one message:
 Derive a slug from the project name: lowercase, spaces to hyphens, no special characters.
 Example: "Website Redesign" → `website-redesign`
 
-Create `memory/projects/<slug>/` by copying all four files from `memory/_templates/project-folder/`:
-- `notes.md`
-- `tasks.md`
-- `contacts.md`
-- `resources.md`
+Create `memory/projects/<slug>/` with:
+- `tasks.md` — copied from `memory/_templates/project-folder/tasks.md`
+- `contacts.md` — copied from `memory/_templates/project-folder/contacts.md`
+- `resources.md` — copied from `memory/_templates/project-folder/resources.md`
+- `notes/` — empty directory; notes are stored as monthly files (`YYYY-MM.md`) created on demand
 
 Replace `[Project Name]` in each file header with the actual project name.
 

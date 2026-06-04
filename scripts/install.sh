@@ -55,6 +55,8 @@ done
 echo "  created  memory/logs/"
 mkdir -p "$MEMORY/projects"
 echo "  created  memory/projects/"
+mkdir -p "$MEMORY/journal"
+echo "  created  memory/journal/"
 
 # Stage the new files in the data repo
 git -C "$MEMORY" add -A

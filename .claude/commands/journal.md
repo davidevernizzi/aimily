@@ -7,20 +7,32 @@ Quick capture for anything worth remembering that isn't tied to a specific proje
 If the user invokes `/journal` with text, use that directly.
 If invoked without text, ask: "What do you want to capture?"
 
-Write the entry to `memory/journal.md` at the top (below the header), formatted as:
+### Determine the target file
+
+Today's journal file is `memory/journal/YYYY-MM.md` (e.g. `memory/journal/2026-06.md`).
+If the file doesn't exist, create it from `memory/_templates/journal-month.md`, replacing `YYYY-MM` in the header.
+
+### Write the entry
+
+Prepend the entry below the file header (newest at top):
 
 ```
-## YYYY-MM-DD — [derive a short title from the content, or leave blank]
-[content verbatim or lightly cleaned up]
+## YYYY-MM-DD — [short title derived from content, or omit]
+[content]
+
 ```
 
-Then add a one-line entry to `memory/index.md`:
+### Update the index
+
+Add one line to `memory/index.md`:
 ```
 YYYY-MM-DD | note | [short description]
 ```
 
-If the entry mentions a person → also update `memory/people.md`.
-If it mentions a project → also add a note to `memory/projects/<slug>/notes.md`.
-If it sounds like a decision or milestone → categorise it as `decision` or `milestone` in the index.
+### Cross-link if relevant
 
-Confirm: "Captured." (nothing more needed unless the user wants to discuss it)
+- Mentions a person → update `memory/people.md`
+- Mentions a project → also add to `memory/projects/<slug>/notes/YYYY-MM.md`
+- Sounds like a decision or milestone → use category `decision` or `milestone` in the index
+
+Confirm: "Captured." (nothing more unless the user wants to discuss it)

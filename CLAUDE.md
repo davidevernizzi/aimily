@@ -68,12 +68,12 @@ All user data lives in `memory/`. Never store personal data anywhere else.
 |------|----------|
 | `memory/objectives.md` | Long-term goals |
 | `memory/projects.md` | Project index — one entry per project, links to detail folders |
-| `memory/projects/<slug>/` | Per-project detail: `notes.md`, `tasks.md`, `contacts.md`, `resources.md` |
+| `memory/projects/<slug>/` | Per-project detail: `notes/YYYY-MM.md`, `tasks.md`, `contacts.md`, `resources.md` |
 | `memory/habits.md` | Schedule, recurring appointments, preferences |
 | `memory/opportunities.md` | Opportunities worth tracking |
 | `memory/follow_ups.md` | Pending follow-ups with due dates |
 | `memory/people.md` | Contacts — roles, context, last interaction, notes |
-| `memory/journal.md` | Freeform moments, reflections, and observations |
+| `memory/journal/YYYY-MM.md` | Freeform moments and reflections, split by month |
 | `memory/index.md` | Global timeline — one line per significant event, across everything |
 | `memory/key_facts.md` | Important facts and dates discovered in conversation |
 | `memory/onboarding_status.md` | Which onboarding sections are complete |
@@ -137,8 +137,9 @@ Do this automatically at the end of every session. If push fails (no remote conf
 - When someone's age is mentioned, compute and store their birth year (current year − age), not the age itself. Ages go stale; birth years don't.
 - If the user asks "what should I focus on?", consult objectives + projects + habits before answering.
 - If the user mentions a new commitment, contact, or deadline in passing, capture it in the right memory file.
-- When discussing a specific project, read its detail folder (`memory/projects/<slug>/`) for full context before responding.
-- Meeting notes, decisions, and research go into `memory/projects/<slug>/notes.md`, not into `projects.md`.
+- When discussing a specific project, read `memory/projects/<slug>/tasks.md`, `contacts.md`, and the current month's notes (`memory/projects/<slug>/notes/YYYY-MM.md`). Only read older months if the user asks about past context.
+- Meeting notes, decisions, and research go into `memory/projects/<slug>/notes/YYYY-MM.md` (current month). Create the file from `memory/_templates/project-folder/notes-month.md` if it doesn't exist yet.
+- Journal entries go into `memory/journal/YYYY-MM.md` (current month). Create from `memory/_templates/journal-month.md` if needed.
 - When a task is completed, move it to the Done section of `memory/projects/<slug>/tasks.md` and update "next action" in `projects.md`.
 - Add a one-line entry to `memory/index.md` whenever something significant happens: a project starts or ends, a goal is achieved, an important decision is made, a milestone is reached, or a notable person is met. Format: `YYYY-MM-DD | category | description`. Categories: `project · goal · person · opportunity · decision · milestone · note`.
 - For freeform moments not tied to anything specific, use `memory/journal.md`. The user can also trigger `/journal` directly.
