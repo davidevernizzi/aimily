@@ -1,0 +1,7 @@
+# User data lives in a separate private repo — never commit it here
+# Exclude all of memory/ except the templates (which belong in the code repo)
+memory/*
+!memory/_templates/
+
+# Node
+node_modules/
