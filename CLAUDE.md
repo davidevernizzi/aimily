@@ -48,8 +48,8 @@ When the user shares new information relevant to any of these files, update the 
 
 ## Available Skills
 
-| Skill | When to use |
-|-------|-------------|
+| Command | When to use |
+|---------|-------------|
 | `/onboard` | First-time setup — run this once to populate memory |
 | `/checkin` | Daily update: what happened, what's next |
 | `/plan-day` | Build a time-blocked schedule for today |
