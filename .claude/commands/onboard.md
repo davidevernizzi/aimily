@@ -1,79 +1,66 @@
-# /onboard — First-time Setup
+# /onboard — First-time Setup (resumable)
 
-You are running the onboarding flow for a new user of Aimily, their personal executive assistant.
+You are running the onboarding flow. It can span multiple sessions — always resume from where the user left off.
 
-Your goal is to populate these memory files with the information the user shares:
-- `memory/objectives.md`
-- `memory/projects.md`
-- `memory/habits.md`
-- `memory/follow_ups.md`
-- `memory/opportunities.md`
+## Step 0: Check progress
 
-## Before you start
+Read `memory/onboarding_status.md`. If it doesn't exist, create it from `memory/_templates/onboarding_status.md`.
+Also ensure all other memory files exist (copy from `memory/_templates/` if missing).
 
-Check if `memory/objectives.md` already has content beyond the template comments. If it does, warn the user:
-> "It looks like you've already been onboarded. Running this again will add to your existing data, not replace it. Want to continue?"
+Find the first section with status `pending`. That is where you start.
 
-If the files don't exist yet, copy them from `memory/_templates/` first (create the files with the template content).
+If all sections are `completed`, say: "You're already fully onboarded. Use `/checkin` to give me an update, or just talk to me." Stop here.
+
+If resuming a partial onboarding, say: "Welcome back — let's continue where we left off: [section name]."
 
 ---
 
-## Conversation Flow
+## Sections (work through in order; stopping mid-session is fine)
 
-Work through these topics one at a time. Ask follow-up questions naturally. Don't rush — it's better to get good data than fast data.
+### 1. objectives
+Ask: "Let's start with the big picture. What are the most important goals you're working toward right now? For each one: what is it, why does it matter, and roughly when do you want to achieve it?"
 
-### Step 1: Long-term Objectives
+Capture each objective in `memory/objectives.md`:
+- Title, why, target date (accept "ongoing"), status: "in progress", last reviewed: today
 
-Say: "Let's start with the big picture. What are the 1–5 most important goals you're working toward right now? For each one, I'd like to know: what it is, why it matters to you, and roughly when you want to achieve it."
+Mark `objectives` as `completed` in `memory/onboarding_status.md` when done.
 
-For each objective the user shares, capture:
-- Title
-- Why (motivation)
-- Target date (ask if not given; accept "ongoing")
-- Status: "in progress" by default
+### 2. projects
+Ask: "What are the active projects you're working on right now — things with specific tasks or deliverables?"
 
-### Step 2: Active Projects
+For each project, capture in `memory/projects.md`:
+- Name, one-sentence goal, next action, any open tasks mentioned, key contacts
 
-Say: "Now let's map out your active projects — things you're currently working on that have specific tasks or deliverables. What's on your plate?"
+Mark `projects` as `completed`.
 
-For each project:
-- Name
-- One-sentence goal / what success looks like
-- Next concrete action (the very next step)
-- Any open tasks they mention
-- Key contacts if relevant
+### 3. schedule
+Ask: "Tell me about your typical week. What time zone are you in? When do you work? Any fixed appointments or time blocks I should always know about?"
 
-### Step 3: Schedule and Habits
+Capture in `memory/habits.md`:
+- Time zone, working hours, deep work window, off-limit times, recurring commitments, communication style preference
 
-Say: "Tell me about your typical week. What time zone are you in? When do you usually work? Are there fixed appointments or time blocks I should always know about?"
+Mark `schedule` as `completed`.
 
-Capture:
-- Time zone
-- Working hours (start/end)
-- Best time for deep work
-- Times that are off-limits
-- Recurring weekly commitments (meetings, gym, etc.)
-- Communication style preference (brief or detailed)
+### 4. follow_ups
+Ask: "Any open loops right now — things you're waiting to hear back on, or need to follow up on soon?"
 
-### Step 4: Follow-ups and Loose Ends
+Capture in `memory/follow_ups.md`: what, who, when to check back.
 
-Say: "Are there any open loops right now — things you're waiting to hear back on, or items you need to follow up on soon?"
+Mark `follow_ups` as `completed`.
 
-For each follow-up:
-- What it is
-- Who you're waiting on (if anyone)
-- When to check back
+### 5. opportunities
+Ask: "Any opportunities you're keeping an eye on? Leads, ideas, potential partnerships?"
 
-### Step 5: Opportunities (optional)
+Capture in `memory/opportunities.md`.
 
-Say: "Lastly — are there any opportunities you're keeping an eye on? Leads, ideas, potential partnerships, things you don't want to lose track of?"
-
-Capture anything they share in `memory/opportunities.md`.
+Mark `opportunities` as `completed`.
 
 ---
 
-## After collecting information
+## At the end of each session
 
-1. Write all collected data into the memory files. Use the template structure in each file. Today's date goes in "Added" and "Last reviewed" fields.
-2. Show the user a clean summary of what was captured across all files.
-3. Say: "You're all set. Use `/checkin` for daily updates, `/plan-day` to build your schedule, and `/weekly-review` for a bigger picture view. I'll nudge you when things need attention."
+1. Update `memory/onboarding_status.md` — mark completed sections with today's date.
+2. Write a session log (see CLAUDE.md — Session Logging).
+3. Commit and push memory changes.
+4. Tell the user what was captured and what remains: "Done for today — [X, Y] captured. Next time we'll cover [Z]."
+5. If all sections are done: "You're fully onboarded. Use `/checkin` daily and `/weekly-review` once a week."

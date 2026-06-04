@@ -41,6 +41,7 @@ fi
 
 echo ""
 echo "Initializing memory files..."
+mkdir -p "$MEMORY/logs"
 for template in "$TEMPLATES"/*.md; do
   filename="$(basename "$template")"
   target="$MEMORY/$filename"
@@ -51,6 +52,7 @@ for template in "$TEMPLATES"/*.md; do
     echo "  created  memory/$filename"
   fi
 done
+echo "  created  memory/logs/"
 
 # Stage the new files in the data repo
 git -C "$MEMORY" add -A
